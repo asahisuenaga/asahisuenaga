@@ -1,0 +1,57 @@
+---
+export interface Project {
+  href: string;
+  year: string | number;
+  external?: boolean;
+}
+
+interface Props {
+  id?: string;
+  items?: Project[];
+}
+
+const {
+  id = "projects",
+  items = [
+    { 
+      href: "/notes", 
+      year: "2026" 
+    },
+    {
+      href: "https://chromewebstore.google.com/detail/pkbhdojajlnigelihhbclnikhidgnbeo?utm_source=item-share-cb",
+      year: "2025",
+      external: true,
+    },
+    {
+      href: "https://chromewebstore.google.com/detail/nnmghknojpihdnofejbocdcnmhibkfdc?utm_source=item-share-cb",
+      year: "2024",
+      external: true,
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="flex items-start justify-between w-full pt-12 entry-list max-w-180 gap-x-8" id={id}>
+  <div class="left flex-[.5] flex items-center h-6">
+    <div class="section-title relative translate-x-3 text-xs text-(--gray)" data-i18n="nav.projects"></div>
+  </div>
+  <div class="right flex-2">
+    {
+      items.map((item, index) => (
+        <a class="entry relative mb-3.5 block text-inherit no-underline transition-[opacity,background-color] duration-200" href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined}>
+          <span class="flex items-baseline font-medium entry-head">
+            <span class="min-w-0 entry-title" data-i18n={`projects.items.${index}.name`}/>
+            <span class="entry-type min-w-0 font-normal text-(--gray)" data-i18n={`projects.items.${index}.type`}/>
+            <span class="entry-leader mx-2 min-w-3 flex-auto self-center border-b-2 border-dotted border-(--border)" aria-hidden="true"/>
+            <span class="entry-year whitespace-nowrap font-normal text-(--gray)">{item.year}</span>
+          </span>
+          <span class="entry-desc mt-1 flex items-baseline justify-between gap-4 text-sm leading-normal text-(--gray)">
+            <span data-i18n={`projects.items.${index}.desc`}/>
+            <span class="absolute flex-none hidden my-auto entry-arrow" aria-hidden="true"
+          />
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</section>

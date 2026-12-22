@@ -62,13 +62,13 @@ export const createNotesEditor = (
         DashedBulletList,
         TextStyle,
         FontFamily.configure({ types: ['textStyle'] }),
-        TaskList.configure({ HTMLAttributes: { class: 'checklist-list' } }),
-        TaskItem.configure({ nested: true, HTMLAttributes: { class: 'checklist-item' } }),
+        TaskList.configure({ HTMLAttributes: { class: 'checklist-list list-none pl-0' } }),
+        TaskItem.configure({ nested: true, HTMLAttributes: { class: 'checklist-item flex items-start gap-2' } }),
         BlockIndent
     ],
     content: '<p></p>',
     editorProps: {
-        attributes: { spellcheck: 'false' }
+        attributes: { spellcheck: 'false', class: 'min-h-full outline-none' }
     },
     onUpdate,
     onSelectionUpdate

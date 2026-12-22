@@ -4,8 +4,11 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'astro.config.*'
+      - 'tsconfig.json'
       - 'wrangler.jsonc'
       - 'package.json'
+      - 'bun.lock'
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: True
@@ -16,16 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       
-      - name: Setup Node
-        uses: actions/setup-node@v5
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
+          bun-version: 1.4.5
 
       - name: Install Dependencies
-        run: npm install
+        run: bun install --frozen-lockfile
 
-      - name: Minify Files
-        run: npm run build
+      - name: Build Site
+        run: bun run build
 
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v4

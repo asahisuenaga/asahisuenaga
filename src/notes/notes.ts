@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (folderFilter === 'recently_deleted') {
             const notice = document.createElement('div');
-            notice.className = 'notes-delete-notice';
+            notice.className = 'notes-delete-notice m-1 py-2 text-center text-base text-[#949495]';
             notice.innerText = 'Deleted notes are permanently removed after 30 days.';
             listContainer.appendChild(notice);
         }
@@ -164,15 +164,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const previewText = extractPreviewText(data.contentJson || data.content);
 
             const el = document.createElement('div');
-            el.className = 'notes-list-item note-preview';
+            el.className = 'notes-list-item flex cursor-pointer items-center justify-between rounded-[.625rem] px-4 py-3 note-preview relative flex-col items-start gap-1';
             el.setAttribute('data-note-id', noteId);
             if (data.pinned) el.classList.add('note-pinned');
             const listDateDisplay = formatNoteDate(data.lastEdited);
             el.innerHTML = `
-                <div class="note-preview-title">${data.title}</div>
-                <div class="note-preview-date-row">
-                    <span class="notes-date-inline">${listDateDisplay}</span>
-                    <span class="note-preview-desc">${previewText}</span>
+                <div class="note-preview-title w-full overflow-hidden text-base font-medium text-ellipsis whitespace-nowrap text-(--color) select-none">${data.title}</div>
+                <div class="note-preview-date-row flex w-full items-baseline gap-2 select-none">
+                    <span class="notes-date-inline shrink-0 text-sm text-[#8e8e93]">${listDateDisplay}</span>
+                    <span class="note-preview-desc flex-1 overflow-hidden text-sm text-ellipsis whitespace-nowrap text-[#8e8e93]">${previewText}</span>
                 </div>
             `;
 
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (isDeleted) {
                     const restoreBtn = document.createElement('div');
-                    restoreBtn.className = 'note-context-item';
+                    restoreBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                     restoreBtn.innerText = 'Recover Note';
                     restoreBtn.onclick = () => {
                         data.folder = data.originalFolder || 'Notes';
@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     menu.appendChild(restoreBtn);
 
                     const delBtn = document.createElement('div');
-                    delBtn.className = 'note-context-item';
+                    delBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                     delBtn.style.color = '#FF453A';
                     delBtn.innerText = 'Delete Permanently';
                     delBtn.onclick = () => {
@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     menu.appendChild(delBtn);
                 } else {
                     const pinBtn = document.createElement('div');
-                    pinBtn.className = 'note-context-item';
+                    pinBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                     pinBtn.innerText = data.pinned ? 'Unpin Note' : 'Pin Note';
                     pinBtn.onclick = () => {
                         data.pinned = !data.pinned;
@@ -281,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (validTargets.length > 0) {
                             validTargets.forEach(f => {
                                 const moveBtn = document.createElement('div');
-                                moveBtn.className = 'note-context-item';
+                                moveBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                                 moveBtn.innerText = `Move to ${f}`;
                                 moveBtn.onclick = () => {
                                     data.folder = f === 'all' ? 'all' : f;
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
 
                         const actionBtn = document.createElement('div');
-                        actionBtn.className = 'note-context-item';
+                        actionBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                         actionBtn.style.color = '#FF453A';
                         actionBtn.innerText = 'Delete Note';
                         actionBtn.onclick = () => {
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (isInDeleted) {
                     const recoverBtn = document.createElement('div');
-                    recoverBtn.className = 'note-context-item';
+                    recoverBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                     recoverBtn.innerText = `Recover ${selectedIds.length} Notes`;
                     recoverBtn.onclick = () => {
                         selectedIds.forEach(id => {
@@ -348,7 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     menu.appendChild(recoverBtn);
 
                     const permDelBtn = document.createElement('div');
-                    permDelBtn.className = 'note-context-item';
+                    permDelBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                     permDelBtn.style.color = '#FF453A';
                     permDelBtn.innerText = `Delete ${selectedIds.length} Notes Permanently`;
                     permDelBtn.onclick = () => {
@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (unpinnedCount > 0) {
                         const pinBtn = document.createElement('div');
-                        pinBtn.className = 'note-context-item';
+                        pinBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                         pinBtn.innerText = `Pin ${unpinnedCount} Notes`;
                         pinBtn.onclick = () => {
                             selectedIds.forEach(id => { if (!notesData[id]?.pinned) notesData[id].pinned = true; });
@@ -379,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (pinnedCount > 0) {
                         const unpinBtn = document.createElement('div');
-                        unpinBtn.className = 'note-context-item';
+                        unpinBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                         unpinBtn.innerText = `Unpin ${pinnedCount} Notes`;
                         unpinBtn.onclick = () => {
                             selectedIds.forEach(id => { if (notesData[id]?.pinned) notesData[id].pinned = false; });
@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         validTargets.forEach(f => {
                             const mbtn = document.createElement('div');
-                            mbtn.className = 'note-context-item';
+                            mbtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                             mbtn.innerText = `Move ${userSelectedIds.length} Notes to ${f}`;
                             mbtn.onclick = () => {
                             userSelectedIds.forEach(id => {
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                     const delBtn = document.createElement('div');
-                    delBtn.className = 'note-context-item';
+                    delBtn.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
                     delBtn.style.color = '#FF453A';
                     delBtn.innerText = `Delete ${userSelectedIds.length} Notes`;
                     delBtn.onclick = () => {

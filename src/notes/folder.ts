@@ -33,7 +33,7 @@ export const contextMenu = (event: MouseEvent, id: string | number): HTMLDivElem
 
     const menu = document.createElement('div');
     menu.id = idString;
-    menu.className = 'note-context-menu';
+    menu.className = 'note-context-menu fixed z-100000 flex min-w-45 cursor-pointer flex-col rounded-lg border-0 p-2';
     document.body.appendChild(menu);
 
     constrainMenuToViewport(menu, (event.clientX || 0) - 10, (event.clientY || 0) - 10);
@@ -172,13 +172,12 @@ export const setupFolderController = ({
         customFolders.forEach(folderName => {
             const folderKey = `panel-notes-${slugify(folderName)}`;
             const item = document.createElement('div');
-            item.className = 'notes-list-item folder-list-item custom';
+            item.className = 'notes-list-item flex cursor-pointer items-center justify-between rounded-[.625rem] px-4 py-3 folder-list-item custom select-none';
             item.setAttribute('data-target', folderKey);
             item.dataset.customFolder = 'true';
-            item.style.userSelect = 'none';
             item.innerHTML = `
-                <div class="notes-folder-info"><svg class="icon folder-icon"><use href="#icon-folder"/></svg>${folderName}</div>
-                <div><span class="notes-count" id="count-${folderKey}">0</span></div>
+                <div class="notes-folder-info flex items-center gap-2 text-[.9375rem]"><svg class="icon folder-icon inline-block size-4 align-[-3px] pointer-events-none select-none text-(--color)"><use href="#icon-folder"/></svg>${folderName}</div>
+                <div><span class="notes-count text-[.9375rem] text-[#8e8e93]" id="count-${folderKey}">0</span></div>
             `;
 
             if (divider) folderGroup.insertBefore(item, divider);
@@ -212,7 +211,7 @@ export const setupFolderController = ({
 
         if (isCustom) {
             const renameButton = document.createElement('div');
-            renameButton.className = 'note-context-item';
+            renameButton.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
             renameButton.innerText = 'Rename Folder';
             renameButton.onclick = () => {
                 const newName = prompt('Enter new folder name:', folderName);
@@ -260,7 +259,7 @@ export const setupFolderController = ({
             };
 
             const deleteButton = document.createElement('div');
-            deleteButton.className = 'note-context-item';
+            deleteButton.className = 'note-context-item flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
             deleteButton.style.color = '#FF453A';
             deleteButton.innerText = 'Delete Folder';
             deleteButton.onclick = () => {
@@ -289,7 +288,7 @@ export const setupFolderController = ({
             menu.appendChild(deleteButton);
         } else {
             const infoText = document.createElement('div');
-            infoText.className = 'note-context-item disabled';
+            infoText.className = 'note-context-item disabled flex w-full cursor-pointer flex-row items-center rounded-lg px-3 py-2 text-sm select-none';
             infoText.style.pointerEvents = 'none';
             infoText.innerText = 'Default folders cannot be renamed';
             menu.appendChild(infoText);

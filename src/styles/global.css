@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #171717);
+  --color: light-dark(#171717, #dfdfdf);
+  --gray: light-dark(#595959, #969696);
+}
+
+@layer base {
+  @media only screen and (min-device-width: 320px) and (max-device-width: 1024px) {
+    html {
+      -webkit-text-size-adjust: none;
+      text-size-adjust: 100%;
+    }
+  }
+}
+

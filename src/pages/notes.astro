@@ -1,23 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Apple Notes Clone is a vanilla HTML, CSS, and TypeScript web application that recreates the Apple Notes experience. Create, edit, format, and organize notes and folders right in your browser.">
-        <link rel="canonical" href="https://asahisuenaga.com/notes">
-        <meta property="og:title" content="Apple Notes for the Web — Asahi Suenaga">
-        <meta property="og:description" content="Apple Notes Clone is a vanilla HTML, CSS, and TypeScript web application that recreates the Apple Notes experience. Create, edit, format, and organize notes and folders right in your browser.">
-        <meta property="og:image" content="assets/images/OGImage.webp">
-        <meta property="og:url" content="https://asahisuenaga.com/notes">
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:image" content="/assets/images/TwitterCard.webp">
-        <title>Apple Notes Clone</title>
-        <link rel="icon" type="image/svg+xml" href="/../assets/images/favicon.svg" sizes="any">
-        <link rel="apple-touch-icon" sizes="180x180" href="/../assets/images/apple-touch-icon.png">
-        <link rel="stylesheet" href="/notes/styles.css">
-        <script type="module" src="/notes/notes.ts" defer></script>
-    </head>
-    <body>
+---
+import Layout from '../layouts/Layout.astro';
+import '@fontsource-variable/inter';
+import '../styles/notes.css';
+---
+
+<Layout
+  title="Apple Notes Clone"
+  description="Apple Notes Clone is a vanilla HTML, CSS, and TypeScript web application that recreates the Apple Notes experience. Create, edit, format, and organize notes and folders right in your browser."
+  canonical="https://asahisuenaga.com/notes"
+  ogTitle="Apple Notes for the Web — Asahi Suenaga"
+  ogDescription="Apple Notes Clone is a vanilla HTML, CSS, and TypeScript web application that recreates the Apple Notes experience. Create, edit, format, and organize notes and folders right in your browser."
+  ogUrl="https://asahisuenaga.com/notes"
+  bodyClass="mx-auto flex h-dvh w-full flex-col items-center justify-center overflow-x-hidden bg-(--bg) p-0 px-6 font-sans text-[.9375rem] leading-normal text-(--color)"
+>
+
         <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
             <symbol id="icon-bold" viewBox="0 0 11.9727 13.9746"><path d="M1.65039 13.9648L6.73828 13.9648C9.72656 13.9648 11.6113 12.3926 11.6113 9.98047C11.6113 8.07617 10.2344 6.69922 8.25195 6.5918L8.25195 6.51367C9.87305 6.28906 10.9766 5.06836 10.9766 3.51562C10.9766 1.33789 9.30664 0 6.60156 0L1.65039 0C0.605469 0 0 0.615234 0 1.68945L0 12.2852C0 13.3496 0.605469 13.9648 1.65039 13.9648ZM3.22266 11.709L3.22266 7.83203L5.67383 7.83203C7.38281 7.83203 8.33984 8.49609 8.33984 9.74609C8.33984 11.0254 7.42188 11.709 5.74219 11.709ZM3.22266 5.80078L3.22266 2.29492L5.625 2.29492C6.99219 2.29492 7.80273 2.91992 7.80273 3.99414C7.80273 5.12695 6.9043 5.80078 5.38086 5.80078Z" fill="currentColor"/></symbol>
             <symbol id="icon-checklist" viewBox="0 0 22.2559 19.7559"><path d="M11.3867 16.3281L21.0938 16.3281C21.5332 16.3281 21.8945 15.9863 21.8945 15.5469C21.8945 15.0977 21.5332 14.7559 21.0938 14.7559L11.3867 14.7559C10.9375 14.7559 10.5957 15.0977 10.5957 15.5469C10.5957 15.9863 10.9375 16.3281 11.3867 16.3281Z" fill="currentColor"/><path d="M4.20898 19.7559C6.50391 19.7559 8.41797 17.8418 8.41797 15.5469C8.41797 13.2324 6.50391 11.3281 4.20898 11.3281C1.9043 11.3281 0 13.2422 0 15.5469C0 17.8418 1.91406 19.7559 4.20898 19.7559ZM4.20898 18.3301C2.69531 18.3301 1.42578 17.0508 1.42578 15.5469C1.42578 14.0332 2.70508 12.7539 4.20898 12.7539C5.71289 12.7539 6.99219 14.0332 6.99219 15.5469C6.99219 17.0508 5.71289 18.3301 4.20898 18.3301Z" fill="currentColor"/><path d="M11.3867 5.03906L21.0938 5.03906C21.5332 5.03906 21.8945 4.6875 21.8945 4.24805C21.8945 3.80859 21.5332 3.4668 21.0938 3.4668L11.3867 3.4668C10.9375 3.4668 10.5957 3.80859 10.5957 4.24805C10.5957 4.6875 10.9375 5.03906 11.3867 5.03906Z" fill="currentColor"/><path d="M4.20898 8.45703C6.50391 8.45703 8.41797 6.5332 8.41797 4.23828C8.41797 1.93359 6.50391 0.0292969 4.20898 0.0292969C1.9043 0.0292969 0 1.93359 0 4.23828C0 6.5332 1.91406 8.45703 4.20898 8.45703ZM3.71094 6.50391C3.50586 6.50391 3.36914 6.39648 3.22266 6.23047L2.12891 4.91211C2.04102 4.79492 2.00195 4.6875 2.00195 4.53125C2.00195 4.24805 2.2168 4.02344 2.48047 4.02344C2.66602 4.02344 2.80273 4.10156 2.92969 4.26758L3.69141 5.23438L5.42969 2.44141C5.54688 2.26562 5.69336 2.16797 5.86914 2.16797C6.14258 2.16797 6.37695 2.38281 6.37695 2.62695C6.37695 2.76367 6.33789 2.88086 6.25 3.02734L4.20898 6.23047C4.10156 6.40625 3.92578 6.50391 3.71094 6.50391Z" fill="currentColor"/></symbol>
@@ -37,75 +33,82 @@
             <symbol id="icon-trash" viewBox="0 0 19.2676 23.4863"><path d="M6.5625 18.6035C6.93359 18.6035 7.17773 18.3691 7.16797 18.0273L6.86523 7.57812C6.85547 7.23633 6.61133 7.01172 6.25977 7.01172C5.88867 7.01172 5.64453 7.24609 5.6543 7.58789L5.94727 18.0273C5.95703 18.3789 6.20117 18.6035 6.5625 18.6035ZM9.45312 18.6035C9.82422 18.6035 10.0879 18.3691 10.0879 18.0273L10.0879 7.58789C10.0879 7.24609 9.82422 7.01172 9.45312 7.01172C9.08203 7.01172 8.82812 7.24609 8.82812 7.58789L8.82812 18.0273C8.82812 18.3691 9.08203 18.6035 9.45312 18.6035ZM12.3535 18.6035C12.7051 18.6035 12.9492 18.3789 12.959 18.0273L13.252 7.58789C13.2617 7.24609 13.0176 7.01172 12.6465 7.01172C12.2949 7.01172 12.0508 7.23633 12.041 7.58789L11.748 18.0273C11.7383 18.3691 11.9824 18.6035 12.3535 18.6035ZM5.16602 4.46289L6.71875 4.46289L6.71875 2.37305C6.71875 1.81641 7.10938 1.45508 7.69531 1.45508L11.1914 1.45508C11.7773 1.45508 12.168 1.81641 12.168 2.37305L12.168 4.46289L13.7207 4.46289L13.7207 2.27539C13.7207 0.859375 12.8027 0 11.2988 0L7.58789 0C6.08398 0 5.16602 0.859375 5.16602 2.27539ZM0.732422 5.24414L18.1836 5.24414C18.584 5.24414 18.9062 4.90234 18.9062 4.50195C18.9062 4.10156 18.584 3.76953 18.1836 3.76953L0.732422 3.76953C0.341797 3.76953 0 4.10156 0 4.50195C0 4.91211 0.341797 5.24414 0.732422 5.24414ZM4.98047 21.748L13.9355 21.748C15.332 21.748 16.2695 20.8398 16.3379 19.4434L17.0215 5.05859L15.4492 5.05859L14.7949 19.2773C14.7754 19.8633 14.3555 20.2734 13.7793 20.2734L5.11719 20.2734C4.56055 20.2734 4.14062 19.8535 4.11133 19.2773L3.41797 5.05859L1.88477 5.05859L2.57812 19.4531C2.64648 20.8496 3.56445 21.748 4.98047 21.748Z" fill="currentColor"/></symbol>
             <symbol id="icon-underline" viewBox="0 0 11.7383 20.459"><path d="M0.576172 20.459L10.791 20.459C11.1133 20.459 11.377 20.2148 11.377 19.8828C11.377 19.5508 11.1133 19.2969 10.791 19.2969L0.576172 19.2969C0.263672 19.2969 0 19.5508 0 19.8828C0 20.2148 0.263672 20.459 0.576172 20.459Z" fill="currentColor"/><path d="M5.68359 17.4609C9.19922 17.4609 11.377 15.3516 11.377 12.2852L11.377 3.89648C11.377 3.34961 11.0156 2.98828 10.459 2.98828C9.91211 2.98828 9.57031 3.34961 9.57031 3.89648L9.57031 12.1387C9.57031 14.3164 8.13477 15.8008 5.68359 15.8008C3.24219 15.8008 1.80664 14.3164 1.80664 12.1387L1.80664 3.89648C1.80664 3.34961 1.44531 2.98828 0.888672 2.98828C0.341797 2.98828 0 3.34961 0 3.89648L0 12.2852C0 15.3516 2.16797 17.4609 5.68359 17.4609Z" fill="currentColor"/></symbol>
         </svg>
-        <button id="open-btn" class="open-btn" role="button" aria-label="Open notes app">Open Notes</button>
-        <a href="/" class="home-btn" role="button" aria-label="Go back to home">Return to Home</a>
-        <div class="notes-backdrop" id="notes-backdrop"></div>
-        <div class="notes-modal" id="notes-modal">
-            <div class="notes-drawer-handle" id="notes-drawer-handle"></div>
-            <div class="mac-stoplights" id="shared-stoplights" style="position: absolute; top: 20px; left: 1rem; z-index: 100; transition: left .3s cubic-bezier(.25, 1, .5, 1); margin-top: 6px; display: flex; gap: 6px; align-items: center;"><button class="mac-close" aria-label="Close"></button><button class="mac-min" aria-label="Minimize"></button><button class="mac-max" aria-label="Maximize"></button></div>
-            <div class="notes-panel" id="panel-folders">
-                <div class="notes-header">
-                    <div class="notes-header-left"></div>
-                    <button id="new-folder-btn-top" class="notes-glass-btn" aria-label="New Folder" title="New Folder" style="margin-left:auto;padding:0;display:flex;align-items:center;justify-content:center;"><svg class="icon" style="width:1.75rem;height:1.75rem;"><use href="#icon-folder-badge-plus"/></svg></button>
+        <button id="open-btn" class="open-btn inline-flex cursor-pointer items-center gap-2 rounded-full border-0 bg-none px-10 py-3 text-sm font-semibold text-(--color) no-underline" aria-label="Open notes app">Open Notes</button>
+        <a href="/" class="home-btn inline-flex cursor-pointer items-center gap-2 rounded-full border-0 bg-none px-10 py-3 text-sm text-(--gray) no-underline hover:opacity-85" aria-label="Go back to home">Return to Home</a>
+        <div class="fixed inset-0 invisible opacity-0 pointer-events-none notes-backdrop z-2000" id="notes-backdrop"></div>
+        <div class="fixed invisible overflow-hidden scale-95 opacity-0 pointer-events-none notes-modal z-2001 h-120 w-85 rounded-xl" id="notes-modal">
+            <div class="notes-drawer-handle relative z-1000 mx-auto my-2 h-[5px] w-9 shrink-0 rounded-[.625rem]" id="notes-drawer-handle"></div>
+            <div class="mac-stoplights absolute top-5 left-4 z-[100] mt-1.5 flex items-center gap-1.5" id="shared-stoplights"><button class="mac-close" aria-label="Close"></button><button class="mac-min" aria-label="Minimize"></button><button class="mac-max" aria-label="Maximize"></button></div>
+            <div class="absolute top-0 left-0 flex flex-col notes-panel size-full" id="panel-folders">
+                <div class="absolute inset-0 z-10 flex items-center justify-between px-4 notes-header">
+                    <div class="flex items-center flex-1 mt-8 notes-header-left"></div>
+                    <button id="new-folder-btn-top" class="relative flex items-center justify-center p-0 ml-auto bg-transparent border-0 rounded-full cursor-pointer notes-glass-btn size-10" aria-label="New Folder" title="New Folder"><svg class="icon pointer-events-none size-7 select-none text-(--color)"><use href="#icon-folder-badge-plus"/></svg></button>
                 </div>
-                <div class="notes-content notes-content-padded" style="display:flex; flex-direction:column;">
-                    <h1 class="notes-large-title">Folders</h1>
-                    <div class="notes-list-group">
-                        <div class="notes-list-item folder-list-item" data-target="panel-notes-all" style="user-select: none;">
-                            <div class="notes-folder-info"><svg class="icon folder-icon"><use href="#icon-folder"/></svg>All Notes</div>
-                            <div><span class="notes-count" id="count-all"></span></div>
+                <div class="notes-content flex flex-1 flex-col overflow-x-hidden overflow-y-auto text-base text-(--color) caret-[#eab308] notes-content-padded px-4 pt-20 pb-4">
+                    <h1 class="notes-large-title my-[.67em] text-[1.75rem] font-semibold tracking-[-.5px] text-(--color) select-none">Folders</h1>
+                    <div class="mb-6 overflow-visible bg-transparent notes-list-group">
+                        <div class="select-none notes-list-item flex cursor-pointer items-center justify-between rounded-[.625rem] px-4 py-3 folder-list-item" data-target="panel-notes-all">
+                            <div class="notes-folder-info flex items-center gap-2 text-[.9375rem]"><svg class="icon folder-icon inline-block size-4 align-[-3px] pointer-events-none select-none text-(--color)"><use href="#icon-folder"/></svg>All Notes</div>
+                            <div><span class="notes-count text-[.9375rem] text-[#8e8e93]" id="count-all"></span></div>
                         </div>
-                        <div class="notes-folder-divider" style="height: .0625rem; background: var(--color); opacity: .15; margin: 8px 0;"></div>
-                        <div class="notes-list-item folder-list-item" data-target="panel-notes-deleted" style="user-select: none;">
-                            <div class="notes-folder-info"><svg class="icon folder-icon"><use href="#icon-trash"/></svg>Deleted</div>
-                            <div><span class="notes-count" id="count-deleted">0</span></div>
+                        <div class="notes-folder-divider my-2 bg-(--color) opacity-15" style="height: .0625rem;"></div>
+                        <div class="select-none notes-list-item flex cursor-pointer items-center justify-between rounded-[.625rem] px-4 py-3 folder-list-item" data-target="panel-notes-deleted">
+                            <div class="notes-folder-info flex items-center gap-2 text-[.9375rem]"><svg class="icon folder-icon inline-block size-4 align-[-3px] pointer-events-none select-none text-(--color)"><use href="#icon-trash"/></svg>Deleted</div>
+                            <div><span class="notes-count text-[.9375rem] text-[#8e8e93]" id="count-deleted">0</span></div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="notes-panel" id="panel-notes">
-                <div class="notes-header">
-                    <div class="notes-header-left"><button class="notes-glass-btn notes-back" aria-label="Return" data-back="panel-folders" style="display: none;"><svg class="icon back-hero-icon" style="width:1rem; height:1rem; display:inline-block; vertical-align:-3px;"><use href="#icon-chevron-left"/></svg></button><button class="notes-glass-btn" aria-label="Sidebar" id="sidebar-toggle" title="Sidebar" style="margin-left:0px;transition: margin-left .3s cubic-bezier(.25,1,.5,1);"><svg class="icon" style="width:1.25rem;height:1.25rem;flex-shrink: 0;"><use href="#icon-sidebar-left"/></svg></button></div>
-                    <button id="new-note-btn-header" class="notes-glass-btn" aria-label="New Note" title="New Note"><svg class="icon" style="width:1.25rem;height:1.25rem;"><use href="#icon-square-and-pencil"/></svg></button>
+            <div class="absolute top-0 left-0 flex flex-col notes-panel size-full" id="panel-notes">
+                <div class="absolute inset-0 z-10 flex items-center justify-between px-4 notes-header">
+                    <div class="flex items-center flex-1 mt-8 notes-header-left"><button class="relative flex items-center justify-center hidden p-3 bg-transparent border-0 rounded-full cursor-pointer notes-glass-btn notes-back size-10" aria-label="Return" data-back="panel-folders"><svg class="icon back-hero-icon inline-block size-4 align-[-3px] pointer-events-none select-none text-(--color)"><use href="#icon-chevron-left"/></svg></button><button class="relative flex items-center justify-center p-3 ml-0 bg-transparent border-0 rounded-full cursor-pointer notes-glass-btn size-10" aria-label="Sidebar" id="sidebar-toggle" title="Sidebar"><svg class="icon size-5 shrink-0 pointer-events-none select-none text-(--color)"><use href="#icon-sidebar-left"/></svg></button></div>
+                    <button id="new-note-btn-header" class="relative flex items-center justify-center p-0 mt-8 bg-transparent border-0 rounded-full cursor-pointer notes-glass-btn size-10" aria-label="New Note" title="New Note"><svg class="icon size-5 pointer-events-none select-none text-(--color)"><use href="#icon-square-and-pencil"/></svg></button>
                 </div>
-                <div class="notes-content notes-content-padded">
-                    <h1 class="notes-large-title" id="notes-header-title">All Notes</h1>
-                    <div class="notes-list-group" id="notes-list-container"></div>
+                <div class="notes-content flex-1 overflow-x-hidden overflow-y-auto text-base text-(--color) caret-[#eab308] notes-content-padded px-4 pt-20 pb-4">
+                    <h1 class="notes-large-title my-[.67em] text-[1.75rem] font-semibold tracking-[-.5px] text-(--color) select-none" id="notes-header-title">All Notes</h1>
+                    <div class="mb-6 overflow-visible bg-transparent notes-list-group" id="notes-list-container"></div>
                 </div>
             </div>
-            <div class="notes-panel" id="panel-note-view">
-                <div class="notes-header">
-                    <div class="notes-header-left"><button class="notes-glass-btn notes-back" aria-label="Return" data-back="panel-notes"><svg class="icon back-hero-icon" style="width:1rem; height:1rem; display:inline-block; vertical-align:-3px;"><use href="#icon-chevron-left"/></svg></button><button id="new-note-btn-mobile" class="notes-glass-btn" aria-label="New Note" title="New Note" style="position: absolute; right: .75rem; display: none;"><svg class="icon" style="width:1.25rem;height:1.25rem;"><use href="#icon-square-and-pencil"/></svg></button></div>
-                    <div class="notes-header-right">
-                        <button class="notes-toolbar-btn" data-command="bold" title="Bold"><svg class="icon" style="width:.75rem;height:.75rem;"><use href="#icon-bold"/></svg></button>
-                        <button class="notes-toolbar-btn" data-command="italic" title="Italic"><svg class="icon" style="width:.75rem;height:.75rem;"><use href="#icon-italic"/></svg></button>
-                        <button class="notes-toolbar-btn" data-command="underline" title="Underline"><svg class="icon" style="width:1rem;height:1rem;transform:translateY(-.5px);"><use href="#icon-underline"/></svg></button>
-                        <button class="notes-toolbar-btn" data-command="strikeThrough" title="Strikethrough"><svg class="icon" style="width:.875rem;height:.875rem;"><use href="#icon-strikethrough"/></svg></button>
-                        <button class="notes-toolbar-btn" aria-label="Monostyle" id="notes-mono-btn" title="Monostyle"><span id="notes-mono-text" style="font-family:monospace;font-size:1rem;transform:translateY(.5px);">M</span></button>
-                        <div class="toolbar-divider divider-indent" style="width:.0625rem;height:1rem;background:var(--gray);margin: 0 2px;"></div>
-                        <button class="notes-toolbar-btn" data-command="outdent" title="Decrease Indent"><svg class="icon" style="width:1rem;height:1rem;"><use href="#icon-decrease-indent"/></svg></button>
-                        <button class="notes-toolbar-btn" data-command="indent" title="Increase Indent"><svg class="icon" style="width:1rem;height:1rem;"><use href="#icon-increase-indent"/></svg></button>
-                        <div class="toolbar-divider divider-lists" style="width:.0625rem;height:1rem;background:var(--gray);margin: 0 2px;"></div>
-                        <button class="notes-toolbar-btn" data-command="insertUnorderedList" title="Bulleted List"><svg class="icon" style="width:1rem;height:1rem;"><use href="#icon-list-bullet"/></svg></button>
-                        <button class="notes-toolbar-btn" data-command="insertOrderedList" title="Numbered List"><svg class="icon" style="width:1rem;height:1rem;"><use href="#icon-list-number"/></svg></button>
-                        <button class="notes-toolbar-btn" id="notes-dash-btn" title="Dashed List" data-command="insertDashList"><svg class="icon" style="width:1rem;height:1rem;"><use href="#icon-list-dash"/></svg></button>
-                        <button class="notes-toolbar-btn" id="notes-checklist-btn" title="Checklist" data-command="insertChecklist"><svg class="icon" style="width:1rem;height:1rem;"><use href="#icon-checklist"/></svg></button>
+            <div class="notes-panel absolute top-0 left-0 flex size-full flex-col bg-(--bg)" id="panel-note-view">
+                <div class="absolute inset-0 z-10 flex items-center justify-between px-4 notes-header">
+                    <div class="flex items-center flex-1 mt-8 notes-header-left"><button class="relative flex items-center justify-center p-3 bg-transparent border-0 rounded-full cursor-pointer notes-glass-btn notes-back size-10" aria-label="Return" data-back="panel-notes"><svg class="icon back-hero-icon inline-block size-4 align-[-3px] pointer-events-none select-none text-(--color)"><use href="#icon-chevron-left"/></svg></button><button id="new-note-btn-mobile" class="absolute items-center justify-center hidden p-0 bg-transparent border-0 rounded-full cursor-pointer notes-glass-btn right-3 size-10" aria-label="New Note" title="New Note"><svg class="icon size-5 pointer-events-none select-none text-(--color)"><use href="#icon-square-and-pencil"/></svg></button></div>
+                    <div class="notes-header-right mt-8 flex h-10 max-w-100 flex-1 items-center justify-end gap-0.5 rounded-[1.25rem] border-0 p-4">
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="bold" title="Bold"><svg class="icon size-3 pointer-events-none select-none text-(--color)"><use href="#icon-bold"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="italic" title="Italic"><svg class="icon size-3 pointer-events-none select-none text-(--color)"><use href="#icon-italic"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="underline" title="Underline"><svg class="icon size-4 -translate-y-[0.5px] pointer-events-none select-none text-(--color)"><use href="#icon-underline"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="strikeThrough" title="Strikethrough"><svg class="icon size-3.5 pointer-events-none select-none text-(--color)"><use href="#icon-strikethrough"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" aria-label="Monostyle" id="notes-mono-btn" title="Monostyle"><span id="notes-mono-text" class="translate-y-[0.5px] font-mono text-base">M</span></button>
+                        <div class="toolbar-divider divider-indent mx-0.5 h-4 w-px bg-(--gray)"></div>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="outdent" title="Decrease Indent"><svg class="icon size-4 pointer-events-none select-none text-(--color)"><use href="#icon-decrease-indent"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="indent" title="Increase Indent"><svg class="icon size-4 pointer-events-none select-none text-(--color)"><use href="#icon-increase-indent"/></svg></button>
+                        <div class="toolbar-divider divider-lists mx-0.5 h-4 w-px bg-(--gray)"></div>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="insertUnorderedList" title="Bulleted List"><svg class="icon size-4 pointer-events-none select-none text-(--color)"><use href="#icon-list-bullet"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" data-command="insertOrderedList" title="Numbered List"><svg class="icon size-4 pointer-events-none select-none text-(--color)"><use href="#icon-list-number"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" id="notes-dash-btn" title="Dashed List" data-command="insertDashList"><svg class="icon size-4 pointer-events-none select-none text-(--color)"><use href="#icon-list-dash"/></svg></button>
+                        <button class="flex items-center justify-center p-0 overflow-hidden text-base bg-transparent border-0 cursor-pointer notes-toolbar-btn size-8 text-inherit" id="notes-checklist-btn" title="Checklist" data-command="insertChecklist"><svg class="icon size-4 pointer-events-none select-none text-(--color)"><use href="#icon-checklist"/></svg></button>
                     </div>
                 </div>
-                <div class="notes-content">
-                    <div class="notes-date" id="active-note-date"></div>
-                    <h2 class="notes-title" id="active-note-title" contenteditable="true" spellcheck="false" style="outline: none;"></h2>
-                    <div id="active-note-content" style="font-size:.875rem;height:100%;"></div>
+                <div class="notes-content flex-1 overflow-x-hidden overflow-y-auto px-6 pt-16 pb-6 text-base text-(--color) caret-[#eab308]">
+                    <div class="notes-date mb-4 text-center text-xs text-[#8e8e93] select-none" id="active-note-date"></div>
+                    <h2 class="notes-title mt-0 mb-3 text-[1.375rem] leading-[1.2] font-bold tracking-[-.4px] text-(--color) outline-none" id="active-note-title" contenteditable="true" spellcheck="false"></h2>
+                    <div id="active-note-content" class="h-full text-sm"></div>
                 </div>
             </div>
-            <div class="resize-handle resize-n" data-dir="n"></div>
-            <div class="resize-handle resize-ne" data-dir="ne"></div>
-            <div class="resize-handle resize-e" data-dir="e"></div>
-            <div class="resize-handle resize-se" data-dir="se"></div>
-            <div class="resize-handle resize-s" data-dir="s"></div>
-            <div class="resize-handle resize-sw" data-dir="sw"></div>
-            <div class="resize-handle resize-w" data-dir="w"></div>
-            <div class="resize-handle resize-nw" data-dir="nw"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-n z-200" data-dir="n"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-ne z-200" data-dir="ne"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-e z-200" data-dir="e"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-se z-200" data-dir="se"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-s z-200" data-dir="s"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-sw z-200" data-dir="sw"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-w z-200" data-dir="w"></div>
+            <div class="absolute pointer-events-auto resize-handle resize-nw z-200" data-dir="nw"></div>
         </div>
-    </body>
-</html>
+  <script>
+    import '../notes/controller';
+    import '../notes/editor';
+    import '../notes/folder';
+    import '../notes/notes';
+    import '../notes/storage';
+    import '../notes/window';
+  </script>
+</Layout>

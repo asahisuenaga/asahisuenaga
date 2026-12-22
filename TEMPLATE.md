@@ -1,6 +1,6 @@
 ```ansi
 {DIM}╭──────────────────────────────────────────────────────────────────────────────────────────────────╮{RESET}
-{DIM}│{RESET}  {RED}●{RESET}  {YEL}●{RESET}  {GREEN}●{RESET}                      {DIM}asahi: ~/Documents/Profile — zsh — 100×45{RESET}                          {DIM}│{RESET}
+{DIM}│{RESET}  {RED}●{RESET}  {YEL}●{RESET}  {GREEN}●{RESET}                    {DIM}asahi@msu: ~/Documents/Profile — zsh — 100×45{RESET}                        {DIM}│{RESET}
 {DIM}├──────────────────────────────────────────────────────────────────────────────────────────────────┤{RESET}
 {DIM}│{RESET} {MAIN} █████╗ ███████╗ █████╗ ██╗  ██╗██╗{RESET} {MAIN}███████╗██╗   ██╗███████╗███╗   ██╗ █████╗  ██████╗  █████╗  {RESET}{DIM}│{RESET}
 {DIM}│{RESET} {MAIN}██╔══██╗██╔════╝██╔══██╗██║  ██║██║{RESET} {MAIN}██╔════╝██║   ██║██╔════╝████╗  ██║██╔══██╗██╔════╝ ██╔══██╗{RESET} {DIM}│{RESET}
@@ -35,7 +35,7 @@
 {DIM}│{RESET}            {MAIN}     ~P&@@@@@@@@@&G7         7&&&&&&&&&&&:{RESET}       {DIM}│{RESET}                                    {DIM}│{RESET}
 {DIM}│{RESET}            {MAIN}        :~7?JJ7!^{RESET}                                {DIM}│{RESET}  {MAIN}❯{RESET} {BOLD}█{RESET}                               {DIM}│{RESET}
 {DIM}├─────────────────────────────────────────────────────────────┴────────────────────────────────────┤{RESET}
-{DIM}│{RESET} {PILL} NORMAL {RESET} {MAIN}0:zsh*{RESET} {SUB}│ ~/Documents/Profile{RESET}                        {DIM}"{{DATE}} │ CPU 100% │ ? shortcuts{RESET}  {DIM}│{RESET}
+{DIM}│{RESET} {PILL} NORMAL {RESET} {MAIN}0:zsh*{RESET} {SUB}│ ~/Documents/Profile{RESET}          {DIM}"github-stats" {{DATE}} │ CPU 100% │ ? shortcuts{RESET}  {DIM}│{RESET}
 {DIM}╰──────────────────────────────────────────────────────────────────────────────────────────────────╯{RESET}
 ```
 

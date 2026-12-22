@@ -1,0 +1,30 @@
+---
+interface Props {
+  text?: string;
+  class?: string;
+}
+
+const { text = "asahi", class: className } = Astro.props;
+---
+
+<div class:list={[ "footer-wordmark relative mx-auto flex aspect-1200/289 w-[90%] max-w-300 select-none items-start justify-center self-center overflow-hidden p-0", className, ]}>
+  <div class="footer-accent-plane relative flex justify-center w-full h-full origin-[center_bottom]" aria-hidden="true">
+    <div class="footer-wordmark-text text-[35.4cqw] leading-[0.85] text-[color-mix(in_srgb,var(--color)_10%,transparent)] font-extrabold">{text}</div>
+    <svg class="absolute inset-0 w-full h-full footer-accent-line">
+      <line x1="12%" y1="92%" x2="88%" y2="50%"></line>
+    </svg>
+    <span class="footer-accent-box start left-[12%] top-[92%] pointer-events-none absolute z-3 size-2.5 border-2 border-(--accent)"></span>
+    <span class="footer-accent-box end left-[88%] top-[50%] pointer-events-none absolute z-3 size-2.5 border-2 border-(--accent)"></span>
+    <div class="footer-accent-rect pointer-events-none absolute top-[24%] left-[18%] z-2 h-[27%] w-[34%] border-2 border-(--accent)">
+      <span class="footer-accent-box -top-px -left-px -translate-x-1/2 -translate-y-1/2 tl pointer-events-none absolute z-3 size-2.5 border-2 border-(--accent)"></span>
+      <span
+        class="footer-accent-box tr -top-px -right-px translate-x-1/2 -translate-y-1/2 pointer-events-none absolute z-3 size-2.5 border-2 border-(--accent)"
+      ></span>
+      <span class="-bottom-px -left-px -translate-x-1/2 translate-y-1/2 footer-accent-box bl pointer-events-none absolute z-3 size-2.5 border-2 border-(--accent)"></span>
+      <span class="footer-accent-box br -bottom-px -right-px translate-x-1/2 translate-y-1/2 pointer-events-none absolute z-3 size-2.5 border-2 border-(--accent)"></span>
+    </div>
+    <svg class="footer-accent-cursor pointer-events-none absolute top-[90%] left-[89%] z-4 size-6 overflow-visible" viewBox="0 0 24 24">
+      <path d="M7.92098 2.29927C6.93571 1.53286 5.5 2.23498 5.5 3.48325V20.492C5.5 21.9142 7.2945 22.538 8.17661 21.4224L12.3676 16.1222C12.6806 15.7264 13.1574 15.4956 13.6619 15.4956H20.5143C21.9425 15.4956 22.5626 13.6885 21.4353 12.8116L7.92098 2.29927Z"></path>
+    </svg>
+  </div>
+</div>

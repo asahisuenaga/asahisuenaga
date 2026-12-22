@@ -4,29 +4,15 @@
     "description": "I build intuitive open-source software at Michigan State University while studying computer science. I have a sharp eye for detail and I look for perfection in executing my ideas."
   },
   "nav": {
-    "about": "About",
-    "projects": "Projects",
-    "experience": "Experience"
+    "now": "Now",
+    "tech": "Technical Skills",
+    "projects": "Projects"
   },
   "location": "East Lansing, MI",
-  "bio-first": "I study computer science and write good, clean code.",
-  "bio": "\nI believe there’s something irresistible about that instant when code compiles and abstract logic becomes real. But building isn't enough on its own; it has to be designed to actually work for people. \n\nThat is why great software starts long before writing code. Every choice must feel intentional and frictionless. By combining thoughtful design with practical engineering, I turn user needs into clean, reliable systems. \n\nThat intersection is where I operate. From initial concept to polished build, I craft software where design and code reinforce each other.",
-  "now": {
-    "title": "Now",
-    "text": "Most of my time goes into earning a bachelor's degree in computer science at <a href=\"https://engineering.msu.edu/academics/majors-degrees/computer-science-bs\" target=\"_blank\" class=\"about-link\">Michigan State University</a>. \n\nI also co-lead finance and corporate relations at <a href=\"https://spartahack.com\" target=\"_blank\" class=\"about-link\">SpartaHack</a>, MSU's official hackathon, and serve as secretary for the <a href=\"https://instagram.com/msu.jsa\" target=\"_blank\" class=\"about-link\">Japanese Student Association</a>."
-  },
-  "tech": {
-    "title": "Technical Skills",
-    "list": {
-      "git": "Git",
-      "sqlite": "SQLite",
-      "html": "HTML",
-      "css": "CSS",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "python": "Python",
-      "c++": "C++"
-    }
+  "bio": {
+    "dither": "I study computer science and write good, clean code.",
+    "content": "<p>I believe there’s something irresistible about that instant when code compiles and abstract logic becomes real. But building isn't enough on its own; it has to be designed to actually work for people. </p><p>That is why great software starts long before writing code. Every choice must feel intentional and frictionless. By combining thoughtful design with practical engineering, I turn user needs into clean, reliable systems. </p><p>That intersection is where I operate. From initial concept to polished build, I craft software where design and code reinforce each other.",
+    "now": "Most of my time goes into earning a bachelor's degree in computer science at <a href=\"https://msu.edu\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1 text-[var(--accent)] no-underline transition-colors duration-200 hover:bg-[var(--accent)] hover:text-[var(--bg)] focus:bg-[var(--accent)] focus:text-[var(--bg)] after:content-['↗'] after:text-[0.625rem]\">Michigan State University</a>.</p><p>I also co-lead finance and corporate relations at <a href=\"https://spartahack.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1 text-[var(--accent)] no-underline transition-colors duration-200 hover:bg-[var(--accent)] hover:text-[var(--bg)] focus:bg-[var(--accent)] focus:text-[var(--bg)] after:content-['↗'] after:text-[0.625rem]\">SpartaHack</a>, MSU's official hackathon, and serve as secretary for the <a href=\"https://instagram.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1 text-[var(--accent)] no-underline transition-colors duration-200 hover:bg-[var(--accent)] hover:text-[var(--bg)] focus:bg-[var(--accent)] focus:text-[var(--bg)] after:content-['↗'] after:text-[0.625rem]\">Japanese Student Association</a>."
   },
   "projects": {
     "items": [
@@ -48,8 +34,8 @@
     ]
   },
   "footer": {
-    "copyright": "Copyright 2026 \nAll Rights Reserved.",
-    "origin": "Designed in \nEast Lansing, MI",
+    "copyright": "Copyright 2026 <p>All Rights Reserved.",
+    "origin": "Designed in <p>East Lansing, MI",
     "privacy": "This site doesn't log or store personal data."
   }
 }

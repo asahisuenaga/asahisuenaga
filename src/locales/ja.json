@@ -4,29 +4,15 @@
     "description": "ミシガン州立大学でコンピュータサイエンスを専攻しつつ、直感的に使えるオープンソースソフトウェアを開発しています。細部への鋭い観察眼を持ち、自身のアイデアを形にする際には完璧さを追求しています。"
   },
   "nav": {
-    "about": "概要",
-    "projects": "プロジェクト",
-    "experience": "経歴"
+    "now": "現在",
+    "tech": "技術的スキル",
+    "projects": "プロジェクト"
   },
   "location": "イーストランシング",
-  "bio-first": "コンピュータサイエンスを学んでおり、質が高くクリーンなコードを書きます。",
-  "bio": "\nコードが形になり、アイデアが実際に動き出す瞬間には大きな魅力があります。しかし、ただ作るだけでは十分ではありません。使う人にとって本当に価値のあるものとして設計されている必要があります。\n\n優れたソフトウェア開発は、コードを書くずっと前の段階から始まっています。すべての選択に明確な意図を持ち、迷いのない体験を作ることが大切です。僕は、丁寧な設計と確かなエンジニアリングを掛け合わせ、ユーザーの課題を洗練された信頼性の高いシステムへと形にします。\n\nデザインとエンジニアリングの交差点こそが、僕の領域です。初期の構想から完成まで、双方の強みが活きるソフトウェアを制作しています。",
-  "now": {
-    "title": "現在",
-    "text": "<a href=\"https://engineering.msu.edu/academics/majors-degrees/computer-science-bs\" target=\"_blank\" class=\"about-link\">ミシガン州立大学</a>にて、コンピューターサイエンスを専攻しています。\n\n学業の傍ら、同大学の公式ハッカソン<a href=\"https://spartahack.com\" target=\"_blank\" class=\"about-link\">「SpartaHack」</a>では財務・企業連携部門の共同リーダーを務めているほか、<a href=\"https://instagram.com/msu.jsa\" target=\"_blank\" class=\"about-link\">日本人学生会 (JSA)</a>では運営役員として活動しています。"
-  },
-  "tech": {
-    "title": "技術的スキル",
-    "list": {
-      "git": "Git",
-      "sqlite": "SQLite",
-      "html": "HTML",
-      "css": "CSS",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "python": "Python",
-      "c++": "C++"
-    }
+  "bio": {
+    "dither": "コンピュータサイエンスを学んでおり、質が高くクリーンなコードを書きます。",
+    "content": "<p>コードが形になり、アイデアが実際に動き出す瞬間には大きな魅力があります。しかし、ただ作るだけでは十分ではありません。使う人にとって本当に価値のあるものとして設計されている必要があります。</p><p>優れたソフトウェア開発は、コードを書くずっと前の段階から始まっています。すべての選択に明確な意図を持ち、迷いのない体験を作ることが大切です。僕は、丁寧な設計と確かなエンジニアリングを掛け合わせ、ユーザーの課題を洗練された信頼性の高いシステムへと形にします。</p><p>デザインとエンジニアリングの交差点こそが、僕の領域です。初期の構想から完成まで、双方の強みが活きるソフトウェアを制作しています。",
+    "now": "<a href=\"https://engineering.msu.edu/academics/majors-degrees/computer-science-bs\" target=\"_blank\" class=\"about-link\">ミシガン州立大学</a>にて、コンピューターサイエンスを専攻しています。</p><p>学業の傍ら、同大学の公式ハッカソン<a href=\"https://spartahack.com\" target=\"_blank\" class=\"inline-flex items-center gap-1 text-[var(--accent)] no-underline transition-colors duration-200 hover:bg-[var(--accent)] hover:text-[var(--bg)] focus:bg-[var(--accent)] focus:text-[var(--bg)] after:content-['↗'] after:text-[0.625rem]\">SpartaHack</a>では財務・企業連携部門の共同リーダーを務めているほか、<a href=\"https://instagram.com/msu.jsa\" target=\"_blank\" class=\"inline-flex items-center gap-1 text-[var(--accent)] no-underline transition-colors duration-200 hover:bg-[var(--accent)] hover:text-[var(--bg)] focus:bg-[var(--accent)] focus:text-[var(--bg)] after:content-['↗'] after:text-[0.625rem]\">日本人学生会 (JSA)</a>では運営役員として活動しています。"
   },
   "projects": {
     "items": [
@@ -48,7 +34,7 @@
     ]
   },
   "footer": {
-    "copyright": "著作権 © 2026 \n無断転載を禁じます",
+    "copyright": "著作権 © 2026 <p>無断転載を禁じます",
     "origin": "ミシガン州イーストランシングでデザイン",
     "privacy": "当サイトは個人データを記録・保存しません。"
   }
