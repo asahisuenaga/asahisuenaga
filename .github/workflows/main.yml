@@ -266,15 +266,15 @@ jobs:
 
           # Convert color tags to real ANSI escape sequences
           ansi_colors = {
-            "{MAIN}":  "\x1b[1;32m",      # Bold Green
-            "{SUB}":   "\x1b[32m",        # Regular Green
-            "{PILL}":  "\x1b[7;1;32m",    # Inverse Bold Green
-            "{BOLD}":  "\x1b[1m",         # Default Theme Text
-            "{GREEN}": "\x1b[32m",        # Window dot (Green)
-            "{RED}":   "\x1b[31m",        # Window dot (Red)
-            "{YEL}":   "\x1b[1;33m",      # Window dot (Yellow)
-            "{DIM}":   "\x1b[90m",        # Bright Black / Medium Gray
-            "{RESET}": "\x1b[0m"
+              "{MAIN}":      "\x1b[1;32m",        # Green (primary)
+              "{SUB}":       "\x1b[0;32m",        # Subtle Green (secondary)
+              "{PILL}":      "\x1b[1;97;42m",     # Bold White on Background
+              "{BOLD}":      "\x1b[1m",           # Default Text
+              "{GREEN}":     "\x1b[32m",          # Window dot
+              "{RED}":       "\x1b[31m",          # Window dot
+              "{YEL}":       "\x1b[33m",          # Window dot
+              "{DIM}":       "\x1b[2;37m",        # Dim border gray
+              "{RESET}":     "\x1b[0m",
           }
           for tag, code in ansi_colors.items():
               updated_readme = updated_readme.replace(tag, code)
