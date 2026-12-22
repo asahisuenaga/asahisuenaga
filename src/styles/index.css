@@ -162,7 +162,7 @@
   }
   @media (max-width: 500px) {
     .entry { padding-right: 2.5rem; }
-    .entry-arrow { display: block; }
+    .entry-arrow { display: block !important; }
     .entry-head { flex-wrap: wrap; }
     .entry-leader { display: none; }
     .entry-year::before {
