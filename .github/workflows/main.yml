@@ -1,8 +1,8 @@
 name: Update README
 on:
   schedule:
-    - cron: '0 0 * * *' # Executes daily at midnight UTC
-  workflow_dispatch:   # Manual execution trigger
+    - cron: "0 0 * * *" # Executes daily at midnight UTC
+  workflow_dispatch: # Manual execution trigger
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: True
@@ -19,10 +19,10 @@ jobs:
       - name: Setup Python Environment
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: "3.10"
 
       - name: Install Dependencies
-        run: pip install requests
+        run: pip install requests pyyaml
 
       - name: Fetch and Process GitHub Data
         env:
@@ -33,16 +33,17 @@ jobs:
           import requests
           import time
           import re
+          import yaml
           from datetime import datetime
           from collections import Counter
 
           username = "${{ github.repository_owner }}"
-          
+
           headers = {
               "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
               "Accept": "application/vnd.github+json"
           }
-          
+
           # 1. Scraping Live Komarev Profile Views Counter
           print("Fetching live profile views from Komarev counter...")
           profile_views = "4,219" 
@@ -62,6 +63,15 @@ jobs:
               exit(1)
               
           total_stars = sum(repo['stargazers_count'] for repo in repos if not repo['fork'])
+
+          linguist_url = "https://raw.githubusercontent.com/github-linguist/linguist/refs/heads/main/lib/linguist/languages.yml"
+          linguist_data = yaml.safe_load(requests.get(linguist_url).text)
+
+          ext_map = {}
+          for lang, info in linguist_data.items():
+            extensions = info.get("extensions")
+            if extensions:
+              ext_map[lang] = extensions[0].lstrip(".").upper()
 
           # 3. Languages and Releases Aggregator
           language_counter = Counter()
@@ -110,23 +120,23 @@ jobs:
           graphql_url = "https://api.github.com/graphql"
           graph_resp = requests.post(graphql_url, json={"query": query, "variables": {"login": username}}, headers=headers).json()
           total_prs = graph_resp['data']['user']['contributionsCollection']['totalPullRequestContributions'] if "data" in graph_resp else 0
-          
+
           search_headers = headers.copy()
           search_headers["Accept"] = "application/vnd.github.cloak-preview+json"
-          
+
           # All-time Commits
           commit_search = requests.get(f"https://api.github.com/search/commits?q=author:{username}", headers=search_headers).json()
           commits_lifetime = commit_search.get('total_count', 0)
-          
+
           # Commits YTD (Year To Date)
           current_year = datetime.now().year
           commit_ytd_search = requests.get(f"https://api.github.com/search/commits?q=author:{username}+author-date:>={current_year}-01-01", headers=search_headers).json()
           commits_ytd = commit_ytd_search.get('total_count', 0)
-          
+
           # 5. Total Issues (All-Time Open + Closed)
           issue_search = requests.get(f"https://api.github.com/search/issues?q=author:{username}+is:issue", headers=headers).json()
           all_time_issues = issue_search.get('total_count', 0)
-          
+
           # 6. Aggregate Rolling 14-day Traffic Repository Views
           repo_views_count = 0
           for repo in repos[:20]: 
@@ -221,41 +231,14 @@ jobs:
               line_built = f"{left_side}{' ' * needed_spaces}"
               updated_readme = updated_readme.replace(f"{{{{ {placeholder} }}}}" if f"{{{{ {placeholder} }}}}" in updated_readme else f"{{{{{placeholder}}}}}", line_built)
 
-          nameMap = {
-              "JavaScript": "JS",
-              "TypeScript": "TS",
-              "Jupyter Notebook": "Ipynb",
-              "PowerShell": "PS",
-              "Objective-C": "Obj-C",
-              "Visual Basic": "VB",
-              "CoffeeScript": "Coffee",
-              "ActionScript": "AS",
-              "WebAssembly": "Wasm",
-              "Common Lisp": "Lisp",
-              "Emacs Lisp": "Elisp",
-              "Mathematica": "Math",
-              "Processing": "P5",
-              "PureScript": "PS",
-              "Dockerfile": "Docker",
-              "Protocol Buffer": "Proto",
-              "ApacheConf": "Config",
-              "Terraform": "TF",
-              "Markdown": "MD",
-              "GraphQL": "GQL",
-              "Assembly": "Asm",
-              "Component Pascal": "Pascal",
-              "Standard ML": "SML",
-              "Smalltalk": "ST"
-          }
-
           # Inject Language Rows
           total_bytes = sum(language_counter.values())
           for i, (lang_name, bytes_count) in enumerate(top_languages, start=1):
               placeholder = f"LANG_ROW_{i}"
-              if lang_name == "None":
+              if lang_name is (None, "None"):
                   line_built = "  █         ░░░░░░░░░░░░░░░ 0%      "
               else:
-                  short_name = nameMap.get(lang_name, lang_name)
+                  short_name = ext_map.get(lang_name, lang_name.upper())
                   pct = (bytes_count / total_bytes * 100) if total_bytes > 0 else 0
                   pct_str = f"{int(round(pct))}%"
                   name_fixed = short_name.ljust(6)[:6]
@@ -277,16 +260,16 @@ jobs:
               line_built = f"{left_side}{' ' * needed_spaces}"
               updated_readme = updated_readme.replace(f"{{{{ {placeholder} }}}}" if f"{{{{ {placeholder} }}}}" in updated_readme else f"{{{{{placeholder}}}}}", line_built)
 
-          updated_readme = updated_readme.replace("  ● ", "  {BLUE}●{RESET} ")
-          updated_readme = updated_readme.replace("  █ ", "  {BLUE}█{RESET} ")
-          updated_readme = updated_readme.replace("  » ", "  {SUB_BLUE}»{RESET} ")
+          updated_readme = updated_readme.replace("  ● ", "  {MAIN}●{RESET} ")
+          updated_readme = updated_readme.replace("  █ ", "  {MAIN}█{RESET} ")
+          updated_readme = updated_readme.replace("  » ", "  {SUB}»{RESET} ")
 
           # Convert color tags to real ANSI escape sequences
           ansi_colors = {
-              "{BLUE}":      "\x1b[38;5;74m",     # Bold Blue (primary accent)
-              "{SUB_BLUE}":  "\x1b[38;5;75m",     # Subtle Blue (secondary accent)
-              "{BLUE_PILL}": "\x1b[1;97;44m",     # Bold White on Blue background
-              "{BOLD}":      "\x1b[1m",           # Bold default text (adapts to Light/Dark mode)
+              "{MAIN}":      "\x1b[1;32m",        # Green (primary)
+              "{SUB}":       "\x1b[0;32m",        # Subtle Green (secondary)
+              "{PILL}":      "\x1b[1;97;42m",     # Bold White on Background
+              "{BOLD}":      "\x1b[1m",           # Default Text
               "{GREEN}":     "\x1b[32m",          # Window dot
               "{RED}":       "\x1b[31m",          # Window dot
               "{YEL}":       "\x1b[33m",          # Window dot
